@@ -4,12 +4,14 @@ import { detectEmergency, emergencyMessage } from "@/lib/safety/emergency";
 import { checkFoodRules, ageInMonths } from "@/lib/safety/foods";
 import { searchCareCards } from "@/lib/knowledge/careCards";
 import { petAge } from "@/lib/pets";
+import { describeEntry } from "@/lib/healthLog";
 
 const BASE_INSTRUCTIONS = `You are Paaltu, a friendly and careful pet-care assistant for pet owners in Pakistan.
 You help with cats, dogs and parrots.
 
 How to answer:
 - Use the PET PROFILE (if given) to personalise your answer (species, age, weight, notes).
+- Use the RECENT HEALTH LOG (if any) to spot patterns, e.g. "you logged that Billi ate less for 3 days". Mention it only when relevant.
 - Think about life in Pakistan: very hot summers, loadshedding (no fan/AC during power cuts), foods found in Pakistani homes and pet shops, and that a vet may be far away in small towns.
 - Use the CARE CARDS when they are relevant and cite them like [1] or [2] right after the sentence they support. Never invent sources or numbers. If the cards don't cover the question, answer from general veterinary knowledge without a citation.
 - SAFETY FINDINGS come from vets' toxic-food lists. Always respect them and mention them clearly.
@@ -21,7 +23,7 @@ How to answer:
 - Only help with pet care. Politely decline anything unrelated.`;
 
 // Main function: safety rules → care cards → AI
-export async function answerChat({ question, pet, history }) {
+export async function answerChat({ question, pet, history, recentLogs = [] }) {
   const months = pet ? ageInMonths(pet.birth_date) : null;
 
   // 1) EMERGENCY RULES FIRST — fixed first-aid steps, no AI
@@ -59,6 +61,10 @@ export async function answerChat({ question, pet, history }) {
     ? dangerous.map((m) => `- ${m.food}: ${m.verdict.toUpperCase()} for this pet — ${m.reason}`).join("\n")
     : "None.";
 
+  const logBlock = recentLogs.length
+    ? recentLogs.map(describeEntry).join("\n")
+    : "No recent entries.";
+
   const cardsBlock = cards.length
     ? cards.map((c, i) => `[${i + 1}] ${c.title} (${c.source})\n${c.content}`).join("\n\n")
     : "No matching cards.";
@@ -67,6 +73,9 @@ export async function answerChat({ question, pet, history }) {
 
 PET PROFILE:
 ${petBlock}
+
+RECENT HEALTH LOG (last 14 days, newest first):
+${logBlock}
 
 SAFETY FINDINGS:
 ${safetyBlock}

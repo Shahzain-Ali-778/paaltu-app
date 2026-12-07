@@ -55,6 +55,20 @@ export async function POST(request) {
     .limit(10);
   const history = (recent ?? []).reverse();
 
+  // The pet's health log from the last 14 days (so Paaltu can spot patterns)
+  let recentLogs = [];
+  if (pet) {
+    const since = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+    const { data: logs } = await supabase
+      .from("health_logs")
+      .select("log_date, entry_type, appetite, mood, symptoms, weight_kg, notes")
+      .eq("pet_id", pet.id)
+      .gte("log_date", since)
+      .order("log_date", { ascending: false })
+      .limit(20);
+    recentLogs = logs ?? [];
+  }
+
   // 5) Save the user's message
   await supabase.from("messages").insert({
     conversation_id: conversationId,
@@ -65,7 +79,7 @@ export async function POST(request) {
   // 6) Get Paaltu's answer (safety rules first, then AI)
   let answer;
   try {
-    answer = await answerChat({ question: message, pet, history });
+    answer = await answerChat({ question: message, pet, history, recentLogs });
   } catch (error) {
     console.error("OpenAI error:", error.message);
     return NextResponse.json(
