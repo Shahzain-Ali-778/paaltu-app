@@ -1,5 +1,5 @@
 import "server-only";
-import { openai, MODEL } from "@/lib/openai";
+import { getOpenAI, MODEL } from "@/lib/openai";
 import { describeEntry } from "@/lib/healthLog";
 import { detectEmergency, emergencyMessage } from "@/lib/safety/emergency";
 import { petAge } from "@/lib/pets";
@@ -27,7 +27,7 @@ export async function summariseLog({ pet, entries }) {
     pet.notes && `Owner's notes: ${pet.notes}`,
   ].filter(Boolean).join("\n");
 
-  const response = await openai.responses.create({
+  const response = await getOpenAI().responses.create({
     model: MODEL,
     instructions: INSTRUCTIONS,
     input: `PET:\n${profile}\n\nHEALTH LOG (newest first):\n${entries.map(describeEntry).join("\n")}`,

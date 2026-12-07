@@ -1,5 +1,5 @@
 import "server-only";
-import { openai, MODEL } from "@/lib/openai";
+import { getOpenAI, MODEL } from "@/lib/openai";
 import { checkFoodRules, worstVerdict, ageInMonths } from "@/lib/safety/foods";
 import { petAge } from "@/lib/pets";
 
@@ -74,7 +74,7 @@ export async function checkFood({ food, pet }) {
     : "None matched.";
 
   try {
-    const response = await openai.responses.create({
+    const response = await getOpenAI().responses.create({
       model: MODEL,
       instructions: INSTRUCTIONS,
       input: `PET:\n${petInfo}\n\nSAFETY RULE FINDINGS:\n${ruleInfo}\n\nFOOD TO CHECK: ${food}`,

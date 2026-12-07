@@ -1,5 +1,5 @@
 import "server-only";
-import { openai, MODEL } from "@/lib/openai";
+import { getOpenAI, MODEL } from "@/lib/openai";
 import { detectEmergency, emergencyMessage } from "@/lib/safety/emergency";
 import { checkFoodRules, ageInMonths } from "@/lib/safety/foods";
 import { searchCareCards } from "@/lib/knowledge/careCards";
@@ -84,7 +84,7 @@ CARE CARDS:
 ${cardsBlock}`;
 
   // 5) Ask the AI (with the recent conversation, so follow-ups make sense)
-  const response = await openai.responses.create({
+  const response = await getOpenAI().responses.create({
     model: MODEL,
     instructions,
     input: [
