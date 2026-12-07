@@ -73,6 +73,14 @@ export default async function VetPage({ searchParams }) {
         </div>
       )}
 
+      <Link href="/live" className="flex items-center justify-between rounded-[1.75rem] bg-lavender p-5">
+        <span>
+          <span className="block font-medium">💬 Chat live with a vet</span>
+          <span className="block text-sm text-ink/70">Get advice now, without an appointment</span>
+        </span>
+        <span className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white">Open</span>
+      </Link>
+
       {pets?.length ? (
         <BookingForm pets={pets} vets={vets ?? []} initialPetId={petFromLink} />
       ) : (

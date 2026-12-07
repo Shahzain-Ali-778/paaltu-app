@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SPECIES, petAge, formatWeight } from "@/lib/pets";
 import { STATUS, formatDateTime, isUpcoming } from "@/lib/appointments";
 import { describeEntry } from "@/lib/healthLog";
@@ -18,6 +19,14 @@ export default function VetDashboard({ vet, appointments, logsByPet }) {
           <b>{upcoming.length}</b> upcoming · <b>{pending}</b> waiting for you to confirm
         </p>
       </header>
+
+      <Link href="/live" className="flex items-center justify-between rounded-[1.75rem] bg-lavender p-5">
+        <span>
+          <span className="block font-medium">💬 Live chats</span>
+          <span className="block text-sm text-ink/70">Owners waiting for advice</span>
+        </span>
+        <span className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white">Open</span>
+      </Link>
 
       {appointments.length === 0 && (
         <div className="rounded-[1.75rem] bg-white p-6 text-center text-muted">No bookings yet.</div>
