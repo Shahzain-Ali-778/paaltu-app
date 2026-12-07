@@ -14,6 +14,9 @@ const tabs = [
 
 export default function BottomNav() {
   const pathname = usePathname();
+  
+  // No menu on the login and sign-up screens
+  if (pathname === "/login" || pathname === "/signup") return null;
 
   return (
     <nav className="fixed inset-x-0 bottom-4 z-50 mx-auto w-[calc(100%-2.5rem)] max-w-sm">

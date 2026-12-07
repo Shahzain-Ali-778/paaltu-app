@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Bell, MapPin, Plus } from "lucide-react";
-
+import { createClient } from "@/lib/supabase/server";
 // Sample pets — in Phase 4 these will come from your Supabase database
 const samplePets = [
   { name: "Billo", species: "Cat", breed: "Persian", age: "2 years", emoji: "🐱", bg: "bg-lavender" },
@@ -10,7 +10,17 @@ const samplePets = [
 
 const categories = ["All", "Cats", "Dogs", "Parrots"];
 
-export default function Home() {
+export default async function Home() {
+  // Get the logged-in user's name and city
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name, city")
+    .eq("id", data?.claims?.sub)
+    .single();
+
+  const firstName = profile?.full_name?.split(" ")[0];
   return (
     <main className="space-y-7">
       {/* Top bar */}
@@ -20,8 +30,10 @@ export default function Home() {
             <MapPin size={20} />
           </div>
           <div>
-            <p className="font-medium">Assalam-o-Alaikum 👋</p>
-            <p className="text-sm text-muted">Pakistan</p>
+                        <p className="font-medium">
+              Assalam-o-Alaikum{firstName ? `, ${firstName}` : ""} 👋
+            </p>
+            <p className="text-sm text-muted">{profile?.city || "Pakistan"}</p>
           </div>
         </div>
         <button className="grid h-11 w-11 place-items-center rounded-full bg-white" aria-label="Notifications">
