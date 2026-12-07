@@ -47,12 +47,12 @@ export default async function Home({ searchParams }) {
       {/* Pink banner */}
       <section className="relative overflow-hidden rounded-[1.75rem] bg-blush p-6">
         <h2 className="max-w-[60%] text-2xl font-medium leading-tight">Is milk safe for kittens?</h2>
-        <p className="mt-1 max-w-[60%] text-sm text-ink/70">Ask Paaltu before you feed.</p>
+                <p className="mt-1 max-w-[60%] text-sm text-ink/70">Check before you feed.</p>
         <Link
-          href="/chat"
+          href="/food"
           className="mt-4 inline-block rounded-full bg-ink px-6 py-3 text-sm font-medium text-white"
         >
-          Ask now
+          Check a food
         </Link>
         <span className="absolute -bottom-2 right-3 text-[7rem] leading-none" aria-hidden>
           🐈

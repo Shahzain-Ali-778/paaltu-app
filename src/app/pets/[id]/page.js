@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pencil, Cake, Weight, Venus, Mars, ShieldCheck, NotebookPen, Stethoscope } from "lucide-react";
+import { Pencil, Cake, Weight, Venus, Mars, ShieldCheck, NotebookPen, Stethoscope, Utensils } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { SPECIES, petAge, formatWeight } from "@/lib/pets";
 import BackHeader from "@/components/BackHeader";
@@ -88,6 +88,13 @@ export default async function PetDetailsPage({ params }) {
             <Stethoscope size={16} /> Book vet
           </Link>
         </div>
+          
+                <Link
+          href={`/food?pet=${pet.id}`}
+          className="flex items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-medium"
+        >
+          <Utensils size={16} /> Can {pet.name} eat this?
+        </Link>
 
         <Link
           href={`/chat?pet=${pet.id}`}

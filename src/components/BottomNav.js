@@ -24,7 +24,9 @@ export default function BottomNav() {
         {tabs.map(({ href, label, icon: Icon }) => {
                     // Home stays highlighted on pet pages too
           const active =
-            href === "/" ? pathname === "/" || pathname.startsWith("/pets") : pathname.startsWith(href);
+            href === "/"
+              ? pathname === "/" || pathname.startsWith("/pets") || pathname.startsWith("/food")
+              : pathname.startsWith(href);
           return (
             <li key={href}>
               <Link
