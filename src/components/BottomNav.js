@@ -22,7 +22,9 @@ export default function BottomNav() {
     <nav className="fixed inset-x-0 bottom-4 z-50 mx-auto w-[calc(100%-2.5rem)] max-w-sm">
       <ul className="flex items-center justify-between rounded-full bg-white p-2 shadow-lg shadow-black/5">
         {tabs.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href;
+                    // Home stays highlighted on pet pages too
+          const active =
+            href === "/" ? pathname === "/" || pathname.startsWith("/pets") : pathname.startsWith(href);
           return (
             <li key={href}>
               <Link
