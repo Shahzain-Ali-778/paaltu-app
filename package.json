@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:food": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-food-rules.mjs"
+    "test:food": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-food-rules.mjs",
+    "test:chat": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-chat-safety.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
