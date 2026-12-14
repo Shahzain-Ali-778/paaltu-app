@@ -54,12 +54,11 @@ export default function BookingForm({ pets, vets, initialPetId }) {
     setSaving(true);
     setError(null);
     const supabase = createClient();
-    const { error: bookError } = await supabase.from("appointments").insert({
-      pet_id: petId,
-      vet_id: vetId,
-      starts_at: slot,
-      reason: reason.trim() || null,
-    });
+    const { data: booking, error: bookError } = await supabase
+      .from("appointments")
+      .insert({ pet_id: petId, vet_id: vetId, starts_at: slot, reason: reason.trim() || null })
+      .select("id")
+      .single();
     setSaving(false);
 
     if (bookError) {
@@ -69,6 +68,13 @@ export default function BookingForm({ pets, vets, initialPetId }) {
       setSlot(null);
       return;
     }
+
+    // Paaltu AI prepares a case summary for the vet in the background
+    fetch("/api/case-summary", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "appointment", id: booking.id }),
+    }).then(() => router.refresh()).catch(() => {});
 
     const vet = vets.find((v) => v.id === vetId);
     setDone(`${pet.name} is booked with ${vet.name} on ${formatDateTime(slot)}.`);
@@ -181,7 +187,7 @@ export default function BookingForm({ pets, vets, initialPetId }) {
       </Step>
 
       {error && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-      {done && <p className="rounded-2xl bg-mint px-4 py-3 text-sm">✅ {done} The clinic will confirm it.</p>}
+      {done && <p className="rounded-2xl bg-mint px-4 py-3 text-sm">✅ {done} The clinic will confirm it. Paaltu AI is sending the vet a summary of {pet?.name}&apos;s health.</p>}
 
       <button
         onClick={book}

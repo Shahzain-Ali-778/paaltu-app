@@ -26,11 +26,14 @@ export default function LiveChat({ thread, initialMessages, myUserId, otherName,
   useEffect(() => {
     const supabase = createClient();
     let channel;
+    let stopped = false;
 
     async function start() {
       await supabase.realtime.setAuth(); // listen as the logged-in user, so RLS applies
+      if (stopped) return; // the page was left while we were waiting
       channel = supabase
-        .channel(`thread-${thread.id}`)
+        // A unique name each time, so an old channel can never be reused by mistake
+        .channel(`thread-${thread.id}-${Math.random().toString(36).slice(2)}`)
         .on(
           "postgres_changes",
           { event: "INSERT", schema: "public", table: "expert_messages", filter: `thread_id=eq.${thread.id}` },
@@ -46,6 +49,7 @@ export default function LiveChat({ thread, initialMessages, myUserId, otherName,
     start();
 
     return () => {
+      stopped = true;
       if (channel) supabase.removeChannel(channel);
     };
   }, [thread.id, router]);
@@ -85,7 +89,7 @@ export default function LiveChat({ thread, initialMessages, myUserId, otherName,
         {connected ? "Live" : "Connecting…"}
       </p>
 
-      <div className="space-y-3 pb-24">
+      <div className="space-y-3 pb-44">
         {messages.length === 0 && (
           <p className="py-6 text-center text-sm text-muted">No messages yet. Say hello 👋</p>
         )}

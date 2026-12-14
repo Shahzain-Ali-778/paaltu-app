@@ -3,6 +3,7 @@ import { SPECIES, petAge, formatWeight } from "@/lib/pets";
 import { STATUS, formatDateTime, isUpcoming } from "@/lib/appointments";
 import { describeEntry } from "@/lib/healthLog";
 import AppointmentActions from "@/components/AppointmentActions";
+import CaseSummary from "@/components/CaseSummary";
 
 // What a VET sees on the Vet tab: their bookings, each pet's details and recent health log
 export default function VetDashboard({ vet, appointments, logsByPet }) {
@@ -70,6 +71,19 @@ export default function VetDashboard({ vet, appointments, logsByPet }) {
                       </ul>
                     </details>
                   )}
+                </div>
+              )}
+
+              {pet && (
+                <div className="mt-3">
+                  <CaseSummary
+                    kind="appointment"
+                    id={a.id}
+                    summary={a.ai_summary}
+                    petName={pet.name}
+                    forVet
+                    canRefresh={a.status !== "cancelled" && a.status !== "completed"}
+                  />
                 </div>
               )}
 

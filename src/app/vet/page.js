@@ -6,6 +6,7 @@ import { STATUS, formatDateTime, isUpcoming } from "@/lib/appointments";
 import BookingForm from "@/components/BookingForm";
 import AppointmentActions from "@/components/AppointmentActions";
 import VetDashboard from "@/components/VetDashboard";
+import CaseSummary from "@/components/CaseSummary";
 
 export const metadata = { title: "Vet — Paaltu" };
 
@@ -21,7 +22,7 @@ export default async function VetPage({ searchParams }) {
     const { data: vet } = await supabase.from("vets").select("*").eq("id", myVetId).single();
     const { data: appointments } = await supabase
       .from("appointments")
-      .select("id, starts_at, reason, status, pets(id, name, species, breed, birth_date, weight_kg, notes), profiles(full_name)")
+      .select("id, starts_at, reason, status, ai_summary, pets(id, name, species, breed, birth_date, weight_kg, notes), profiles(full_name)")
       .eq("vet_id", myVetId)
       .order("starts_at");
 
@@ -48,7 +49,7 @@ export default async function VetPage({ searchParams }) {
     supabase.from("clinics").select("*").limit(1).maybeSingle(),
     supabase
       .from("appointments")
-      .select("id, starts_at, reason, status, pets(name, species), vets(name)")
+      .select("id, starts_at, reason, status, ai_summary, pets(name, species), vets(name)")
       .order("starts_at", { ascending: false }),
   ]);
 
@@ -115,6 +116,14 @@ function AppointmentList({ title, items }) {
                 {STATUS[a.status].label}
               </span>
             </div>
+            {a.ai_summary && (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-xs font-medium text-brand">AI summary sent to the vet</summary>
+                <div className="mt-2">
+                  <CaseSummary kind="appointment" id={a.id} summary={a.ai_summary} petName={a.pets?.name} forVet={false} canRefresh={false} />
+                </div>
+              </details>
+            )}
             {isUpcoming(a.starts_at) && <AppointmentActions id={a.id} status={a.status} />}
           </li>
         ))}

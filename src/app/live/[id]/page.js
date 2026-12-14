@@ -4,6 +4,7 @@ import { SPECIES, petAge, formatWeight } from "@/lib/pets";
 import BackHeader from "@/components/BackHeader";
 import LiveChat from "@/components/LiveChat";
 import ThreadActions from "@/components/ThreadActions";
+import CaseSummary from "@/components/CaseSummary";
 
 export default async function LiveThreadPage({ params }) {
   const { id } = await params;
@@ -15,7 +16,7 @@ export default async function LiveThreadPage({ params }) {
   // RLS: only the owner, the assigned vet, or (if still waiting) any vet can load this
   const { data: thread } = await supabase
     .from("expert_threads")
-    .select("id, topic, status, vet_id, owner_id, pets(name, species, breed, birth_date, weight_kg, notes), vets(name), profiles(full_name)")
+    .select("id, topic, status, vet_id, owner_id, ai_summary, pets(name, species, breed, birth_date, weight_kg, notes), vets(name), profiles(full_name)")
     .eq("id", id)
     .single();
   if (!thread) notFound();
@@ -66,6 +67,21 @@ export default async function LiveThreadPage({ params }) {
           <ThreadActions threadId={thread.id} myVetId={myVetId} assignedVetId={thread.vet_id} status={thread.status} />
         )}
       </div>
+
+      {/* Paaltu AI briefing for the vet (made automatically when the chat starts) */}
+      {pet && (
+        <div className="mb-4">
+          <CaseSummary
+            kind="thread"
+            id={thread.id}
+            summary={thread.ai_summary}
+            petName={pet.name}
+            forVet={isVet}
+            auto={thread.status === "open"}
+            canRefresh={thread.status === "open" && (isOwner || isAssignedVet)}
+          />
+        </div>
+      )}
 
       <LiveChat
         thread={thread}
