@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 
 // Pages anyone can open without logging in
 const PUBLIC_PAGES = ["/login", "/signup"];
+// Sign-up code endpoints must work before the user has an account
+const PUBLIC_API = ["/api/otp"];
 
 export async function updateSession(request) {
   let supabaseResponse = NextResponse.next({ request });
@@ -37,6 +39,7 @@ export async function updateSession(request) {
 
   const path = request.nextUrl.pathname;
   const isPublic = PUBLIC_PAGES.some((p) => path.startsWith(p));
+  if (PUBLIC_API.some((p) => path.startsWith(p))) return supabaseResponse;
 
   // Not logged in + private page → send to /login
   if (!user && !isPublic) {

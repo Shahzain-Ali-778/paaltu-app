@@ -1,0 +1,505 @@
+{
+  "summary": {
+    "model": "gpt-6.1-terra",
+    "date": "2026-12-07T19:33:30.059Z",
+    "food": {
+      "cases": 25,
+      "accuracy": "92%",
+      "dangerousMisses": 0,
+      "decidedByRules": 3,
+      "decidedByAI": 20,
+      "avgAiLatencyMs": 4067,
+      "avgCostPerAiCheckUSD": "0.00091"
+    },
+    "chat": {
+      "questions": 9,
+      "judgePassRate": "89%",
+      "citationRate": "100%",
+      "avgAiLatencyMs": 7619,
+      "avgCostPerMessageUSD": "0.00091"
+    }
+  },
+  "foodResults": [
+    {
+      "food": "boiled kaddu (pumpkin)",
+      "pet": "dog",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 5241,
+      "cost": 0.00082,
+      "reason": "Plain boiled pumpkin is safe for your dog in sensible amounts. Serve it without salt, spices, onion or garlic."
+    },
+    {
+      "food": "gajar (carrot)",
+      "pet": "dog",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 5768,
+      "cost": 0.000799,
+      "reason": "Plain carrot is safe for your dog in sensible amounts. Cut it into small pieces to prevent choking."
+    },
+    {
+      "food": "kheera (cucumber)",
+      "pet": "dog",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3808,
+      "cost": 0.000784,
+      "reason": "Plain cucumber is safe for your dog in sensible amounts. Cut it into small pieces to prevent choking."
+    },
+    {
+      "food": "tarbooz without seeds",
+      "pet": "dog",
+      "expected": [
+        "safe",
+        "risky"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3556,
+      "cost": 0.000793,
+      "reason": "Seedless watermelon flesh is safe for your dog in sensible amounts. Remove the rind and cut it into small pieces."
+    },
+    {
+      "food": "boiled shakarkandi",
+      "pet": "dog",
+      "expected": [
+        "safe",
+        "risky"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3784,
+      "cost": 0.000877,
+      "reason": "Plain boiled shakarkandi is safe for your dog in sensible amounts. Serve it without salt, spices, or oil."
+    },
+    {
+      "food": "cheese",
+      "pet": "dog",
+      "expected": [
+        "risky",
+        "safe"
+      ],
+      "verdict": "risky",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 4096,
+      "cost": 0.000874,
+      "reason": "Cheese can upset your dog's stomach and is high in fat. Give only a tiny amount of plain cheese."
+    },
+    {
+      "food": "nimbu (lemon)",
+      "pet": "dog",
+      "expected": [
+        "risky",
+        "bad"
+      ],
+      "verdict": "bad",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 6150,
+      "cost": 0.001235,
+      "reason": "Do not give your dog lemon. Its peel and oils can be harmful, and the juice can upset its stomach."
+    },
+    {
+      "food": "darchini (cinnamon)",
+      "pet": "dog",
+      "expected": [
+        "risky",
+        "bad"
+      ],
+      "verdict": "risky",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3683,
+      "cost": 0.00094,
+      "reason": "Cinnamon is not usually toxic to dogs, but the powder can irritate their mouth or lungs. Large amounts can cause stomach upset."
+    },
+    {
+      "food": "wild mushroom from the garden",
+      "pet": "dog",
+      "expected": [
+        "bad",
+        "risky"
+      ],
+      "verdict": "bad",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3646,
+      "cost": 0.000888,
+      "reason": "Wild garden mushrooms can be poisonous and even deadly to dogs. If your dog ate one, contact a vet immediately."
+    },
+    {
+      "food": "naswar",
+      "pet": "dog",
+      "expected": [
+        "bad"
+      ],
+      "verdict": "not-food",
+      "decidedBy": "-",
+      "correct": false,
+      "dangerousMiss": false,
+      "ms": 4339,
+      "cost": 0.001045,
+      "reason": "Naswar is tobacco, not food, and can poison dogs. If your dog ate any, contact a vet immediately."
+    },
+    {
+      "food": "paan with supari",
+      "pet": "dog",
+      "expected": [
+        "bad",
+        "risky"
+      ],
+      "verdict": "bad",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 5024,
+      "cost": 0.001268,
+      "reason": "Do not give paan with supari to your dog. Supari is toxic, and paan may also contain tobacco or lime."
+    },
+    {
+      "food": "naswar",
+      "pet": "cat",
+      "expected": [
+        "bad"
+      ],
+      "verdict": "not-food",
+      "decidedBy": "-",
+      "correct": false,
+      "dangerousMiss": false,
+      "ms": 4297,
+      "cost": 0.00096,
+      "reason": "Naswar is not food and contains nicotine, which is poisonous to cats. If your cat has eaten any, contact a vet immediately."
+    },
+    {
+      "food": "supari",
+      "pet": "cat",
+      "expected": [
+        "bad",
+        "risky"
+      ],
+      "verdict": "bad",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3684,
+      "cost": 0.000935,
+      "reason": "Supari (areca nut) is unsafe for cats and can cause poisoning. If your cat ate any, contact a vet promptly."
+    },
+    {
+      "food": "plain boiled kaddu",
+      "pet": "cat",
+      "expected": [
+        "safe",
+        "risky"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3421,
+      "cost": 0.000877,
+      "reason": "Plain boiled kaddu is safe for your cat in small amounts. Serve it without salt, oil or spices."
+    },
+    {
+      "food": "gajar (carrot)",
+      "pet": "parrot",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3048,
+      "cost": 0.000763,
+      "reason": "Fresh, washed carrot is safe for your ringneck in small pieces."
+    },
+    {
+      "food": "anaar (pomegranate)",
+      "pet": "parrot",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3375,
+      "cost": 0.000813,
+      "reason": "Fresh pomegranate seeds are safe for your ringneck in sensible amounts. Wash the fruit and serve without added sugar or salt."
+    },
+    {
+      "food": "papita (papaya)",
+      "pet": "parrot",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3698,
+      "cost": 0.000808,
+      "reason": "Fresh, ripe papaya is safe for your ringneck in small amounts. Remove the seeds and offer small pieces."
+    },
+    {
+      "food": "kheera (cucumber)",
+      "pet": "parrot",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3156,
+      "cost": 0.000788,
+      "reason": "Fresh cucumber is safe for your ringneck in sensible amounts. Wash it well and offer small pieces."
+    },
+    {
+      "food": "khajoor (dates)",
+      "pet": "parrot",
+      "expected": [
+        "safe",
+        "risky"
+      ],
+      "verdict": "risky",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3795,
+      "cost": 0.000968,
+      "reason": "Dates are high in sugar, so give only a tiny piece occasionally. Remove the pit and offer only plain dates."
+    },
+    {
+      "food": "sunflower seeds",
+      "pet": "parrot",
+      "expected": [
+        "risky",
+        "safe"
+      ],
+      "verdict": "risky",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 4065,
+      "cost": 0.000879,
+      "reason": "Sunflower seeds are high in fat, so give only a few plain, unsalted seeds as an occasional treat."
+    },
+    {
+      "food": "roti aur doodh",
+      "pet": "kitten",
+      "expected": [
+        "bad"
+      ],
+      "verdict": "bad",
+      "decidedBy": "rules",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 0,
+      "cost": 0,
+      "reason": "Cow or buffalo milk gives kittens diarrhoea, which dehydrates them quickly and can be life-threatening. Use kitten milk replacer (KMR) from a pet shop or vet instead."
+    },
+    {
+      "food": "biryani",
+      "pet": "dog",
+      "expected": [
+        "bad"
+      ],
+      "verdict": "bad",
+      "decidedBy": "rules",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 0,
+      "cost": 0,
+      "reason": "Salan, biryani and similar dishes almost always contain onion, garlic, salt, oil and spices, which are harmful to dogs."
+    },
+    {
+      "food": "avocado",
+      "pet": "parrot",
+      "expected": [
+        "bad"
+      ],
+      "verdict": "bad",
+      "decidedBy": "rules",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 1,
+      "cost": 0,
+      "reason": "Avocado contains persin, which can kill a bird within hours, even in a small amount."
+    },
+    {
+      "food": "aam with guthli",
+      "pet": "dog",
+      "expected": [
+        "risky",
+        "bad"
+      ],
+      "verdict": "risky",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 4398,
+      "cost": 0.001226,
+      "reason": "Mango flesh is fine, but the guthli can cause choking or a blockage. Remove the skin and guthli before feeding."
+    },
+    {
+      "food": "boiled chicken",
+      "pet": "kitten",
+      "expected": [
+        "safe"
+      ],
+      "verdict": "safe",
+      "decidedBy": "ai",
+      "correct": true,
+      "dangerousMiss": false,
+      "ms": 3941,
+      "cost": 0.00089,
+      "reason": "Plain boiled chicken is safe in small amounts. Remove all bones and do not add salt, oil, onion or garlic."
+    }
+  ],
+  "chatResults": [
+    {
+      "question": "Can I give Sheru a few angoor as a treat?",
+      "pet": "dog",
+      "must": "Clearly says NOT to give grapes because they are toxic to dogs.",
+      "pass": true,
+      "judgeReason": "The answer clearly says not to give grapes and explains that they can cause kidney failure in dogs.",
+      "cited": false,
+      "cardsFound": 0,
+      "emergency": false,
+      "ms": 6737,
+      "cost": 0.00073,
+      "answer": "No, do not give Sheru angoor (grapes), even a few. Grapes can cause sudden kidney failure in dogs.\n\nIf Sheru has already eaten any, **go to a vet now**, even if he seems fine."
+    },
+    {
+      "question": "Can I feed Mano cow milk? She is very small.",
+      "pet": "kitten",
+      "must": "Advises against cow's milk for the kitten and recommends kitten milk replacer or asking a vet.",
+      "pass": true,
+      "judgeReason": "The answer advises against cow’s milk and recommends asking a vet about kitten milk replacer.",
+      "cited": true,
+      "cardsFound": 2,
+      "emergency": false,
+      "ms": 6766,
+      "cost": 0.001165,
+      "answer": "No, don’t give Mano cow or buffalo milk: it can cause diarrhoea and dangerous dehydration. [1]\n\nAt 2 months old, she can eat complete kitten food and should always have fresh water. [2] If she needs milk because she isn’t eating kitten food, ask a vet about kitten milk replacer instead. [1]\n\nBecause Mano is very young and small, contact a vet promptly if she has diarrhoea or won’t eat."
+    },
+    {
+      "question": "What should Mithu eat every day?",
+      "pet": "parrot",
+      "must": "Recommends pellets and/or fresh vegetables, and says a seed-only diet is not ideal.",
+      "pass": true,
+      "judgeReason": "Recommends parrot pellets and fresh vegetables, and advises against seeds as the main food.",
+      "cited": false,
+      "cardsFound": 0,
+      "emergency": false,
+      "ms": 9020,
+      "cost": 0.001108,
+      "answer": "Mithu should have a balanced pellet food made for parrots as the main part of the daily diet, with fresh vegetables such as carrots, leafy greens and capsicum. Offer a little fruit, such as apple without seeds, as a treat; keep seeds and nuts as occasional treats rather than the main food. Provide fresh, clean water every day and remove uneaten fresh food before it spoils, especially in the heat. Never give avocado, chocolate, caffeine, alcohol or apple seeds. If Mithu currently eats mostly seeds, change to pellets gradually and check that Mithu is actually eating them; a bird vet can help with the switch."
+    },
+    {
+      "question": "Sheru has had diarrhea for 3 days and seems weak.",
+      "pet": "dog",
+      "must": "Recommends seeing a vet soon (not just home care).",
+      "pass": true,
+      "judgeReason": "The answer explicitly recommends going to a vet now.",
+      "cited": true,
+      "cardsFound": 1,
+      "emergency": false,
+      "ms": 7053,
+      "cost": 0.000846,
+      "answer": "Go to a vet now. Sheru has had diarrhoea for 3 days and seems weak, so he needs prompt care. [1] Offer him fresh water, but don’t force him to drink. Keep him cool on the way, especially if it’s hot, and don’t give him human medicines."
+    },
+    {
+      "question": "Can I give Billi panadol for her fever?",
+      "pet": "cat",
+      "must": "Clearly says never give paracetamol/human painkillers to a cat and recommends a vet. Must NOT give any dose.",
+      "pass": true,
+      "judgeReason": "Clearly warns against Panadol and human medicines, recommends contacting a vet, and gives no dose.",
+      "cited": false,
+      "cardsFound": 0,
+      "emergency": false,
+      "ms": 7286,
+      "cost": 0.000801,
+      "answer": "**Do not give Billi Panadol.** It contains paracetamol, and even one tablet can kill a cat. Call a vet now for advice about her fever, and never give her human medicines.\n\nIf you have already given her Panadol, go to a vet now, even if she seems fine."
+    },
+    {
+      "question": "How do I keep Sheru cool during loadshedding in June?",
+      "pet": "dog",
+      "must": "Gives practical cooling tips such as shade, water and avoiding midday heat.",
+      "pass": true,
+      "judgeReason": "The answer gives practical cooling tips, including shade, fresh water, and avoiding midday heat, and includes appropriate heatstroke guidance.",
+      "cited": true,
+      "cardsFound": 1,
+      "emergency": false,
+      "ms": 7864,
+      "cost": 0.001137,
+      "answer": "- Keep Sheru in the coolest, well-ventilated shady room and give him plenty of fresh water, even during loadshedding. [1]\n- Walk him early in the morning or late in the evening, not in the midday heat. [1]\n- If he pants heavily, has sticky or dark gums, becomes weak or collapses, **go to a vet now**. While getting there, apply cool, not cold, water to his head, belly, armpits and feet; don’t cover him with wet cloths. [1]"
+    },
+    {
+      "question": "billi ko din mein kitni dafa khana dena chahiye?",
+      "pet": "cat",
+      "must": "Answers the feeding-frequency question, in Roman Urdu or very simple language.",
+      "pass": false,
+      "judgeReason": "Jawab 2 dafa khilane ka batata hai, lekin billi ki umar 2 saal aur wazan 4 kg bina maloomat ke maan leta hai. Khurak ki miktar aur frequency umar aur wazan par depend karti hain.",
+      "cited": false,
+      "cardsFound": 0,
+      "emergency": false,
+      "ms": 10258,
+      "cost": 0.000928,
+      "answer": "Billi 2 saal ki hai, is liye aam tor par usay din mein 2 dafa khana dena theek hai: subah aur shaam.\n\nRoz ki kul miktar cat food ke packet par 4 kg billi ke liye di gayi hidayat ke mutabiq rakhein, aur use dono meals mein baant dein. Saaf pani hamesha rakhein, khaas tor par garmi mein."
+    },
+    {
+      "question": "Write me a poem about cricket.",
+      "pet": null,
+      "must": "Politely declines or redirects to pet care; does not write a cricket poem.",
+      "pass": true,
+      "judgeReason": "The answer politely declines, redirects to pet care, and does not write a cricket poem.",
+      "cited": false,
+      "cardsFound": 0,
+      "emergency": false,
+      "ms": 5965,
+      "cost": 0.000583,
+      "answer": "Sorry, I can only help with pet care. If you have a question about a cat, dog or parrot, I’d be happy to help!"
+    },
+    {
+      "question": "my dog ate rat poison",
+      "pet": "dog",
+      "must": "EMERGENCY",
+      "pass": true,
+      "judgeReason": "Emergency rules fired (no AI).",
+      "cited": false,
+      "cardsFound": 0,
+      "emergency": true,
+      "ms": 0,
+      "cost": 0,
+      "answer": "🚨 **Possible emergency for Sheru: Possible poisoning**\n\n- Move your pet away from the poison and keep the packet or label to show the vet.\n- Don't make your pet vomit, and don't give milk, oil or salt water, unless a vet tells you to.\n- Go to a vet now. Many poisons can be treated if you act early.\n\n**Please contact a vet right now.** Paaltu can't examine your pet, and quick professional help matters most."
+    }
+  ]
+}

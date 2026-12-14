@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { checkFood } from "@/lib/foodCheck";
+import { isRateLimited } from "@/lib/rateLimit";
 
 export async function POST(request) {
   const supabase = await createClient();
@@ -18,6 +19,11 @@ export async function POST(request) {
   const cleanFood = String(food ?? "").trim().slice(0, 200);
   if (!petId || !cleanFood) {
     return NextResponse.json({ error: "Choose a pet and type a food." }, { status: 400 });
+  }
+
+  // Max 30 food checks per 10 minutes per user
+  if (await isRateLimited(supabase, { table: "food_checks", minutes: 10, max: 30 })) {
+    return NextResponse.json({ error: "Too many checks. Please wait a few minutes." }, { status: 429 });
   }
 
   // 3) Load the pet — RLS guarantees it's the user's own pet

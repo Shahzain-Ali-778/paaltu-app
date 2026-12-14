@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { answerChat } from "@/lib/chat";
+import { isRateLimited } from "@/lib/rateLimit";
 
 export async function POST(request) {
   const supabase = await createClient();
@@ -18,6 +19,14 @@ export async function POST(request) {
   const message = String(body.message ?? "").trim().slice(0, 1000);
   if (!message) {
     return NextResponse.json({ error: "Type a message first." }, { status: 400 });
+  }
+
+  // Max 20 questions per 10 minutes per user
+  if (await isRateLimited(supabase, { table: "messages", minutes: 10, max: 20, match: { role: "user" } })) {
+    return NextResponse.json(
+      { error: "You're sending messages very fast. Please wait a few minutes and try again." },
+      { status: 429 }
+    );
   }
 
   let conversationId = body.conversationId ?? null;
